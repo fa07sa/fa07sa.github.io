@@ -418,6 +418,30 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
 @media(min-width:981px){.app{grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"start next end" "start tabs end" "start main end" "rights rights rights"}}
 @media(max-width:980px){.mdate{font-size:.6rem}.mcard{padding:6px 8px 9px}.kpi{padding:5px 8px}.controls .btn,.controls select,.search input{min-height:38px}}
 
+
+/* إصلاح خلايا الجدول والمعلومات على الجوال */
+@media(max-width:980px){
+  thead th:nth-child(1),tbody td:nth-child(1){flex-grow:1.4}
+  thead th:nth-child(2),tbody td:nth-child(2){flex-grow:1.83}
+  thead th:nth-child(3),tbody td:nth-child(3){flex-grow:2.48}
+  thead th:nth-child(4),tbody td:nth-child(4){flex-grow:1.24}
+  thead th:nth-child(5),tbody td:nth-child(5){flex-grow:1.35}
+  thead th:nth-child(6),tbody td:nth-child(6){flex-grow:1.72}
+  tbody td{padding:2px 3px;line-height:1.3;text-align:center;overflow:hidden}
+  tbody td[data-col="greg"]{font-size:.7rem}
+  tbody td[data-col="hijri"]{font-size:.72rem}
+  tbody td[data-col="hijri"] .hij{display:block;line-height:1.3}
+  tbody td[data-col="remain"]{font-size:.72rem}
+  tbody td[data-col="remain"] .remain{display:block;line-height:1.22}
+  tbody td[data-col="weekday"]{font-size:.72rem;white-space:nowrap}
+  tbody .badge{font-size:.62rem;padding:1px 5px;white-space:nowrap}
+  td.month{font-size:.76rem;white-space:nowrap;padding-inline:1px}
+  .info-panel-grid{gap:6px}
+  .info-panel-grid .icard{padding:6px 12px;font-size:.82rem;line-height:1.45;gap:10px;align-items:center}
+  .info-panel-grid .icard.long{font-size:.76rem;line-height:1.38;padding:5px 12px}
+  .info-panel-grid .icard .n{font-size:1.05rem}
+}
+
 /* تبويبات CSS لمعاينات بلا جافاسكربت (واتساب/تلغرام) */
 .tabs-css{display:none}
 .tab-radio{position:absolute;opacity:0;pointer-events:none}
