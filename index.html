@@ -592,13 +592,13 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
   <!-- ===== next payment (own grid area on mobile) ===== -->
   <div class="next-strip" id="nextCard" style="grid-area:next">
     <div class="lbl">أقرب دفعة قادمة</div>
-    <div class="countdown" id="countdown" role="timer" aria-label="العد التنازلي لموعد الإيداع">
+    <div class="countdown" id="countdown" role="timer" aria-label="العد التنازلي لموعد الإيداع الساعة 12:00 صباحًا بتوقيت الرياض">
       <div class="cd-cell"><b id="cdD">3</b><span>يوم</span></div>
       <div class="cd-cell"><b id="cdH">22</b><span>ساعة</span></div>
       <div class="cd-cell"><b id="cdM">47</b><span>دقيقة</span></div>
       <div class="cd-cell sec"><b id="cdS">44</b><span>ثانية</span></div>
     </div>
-    <p id="nextText">دفعة <b>يناير</b> تُودع <b>الخميس 31 ديسمبر 2026</b> الموافق <b>22 رجب 1448هـ</b> (مقدم).</p>
+    <p id="nextText">دفعة <b>يناير</b> تُودع <b>الخميس 31 ديسمبر 2026</b> الساعة <b>12:00 صباحًا بتوقيت الرياض</b> الموافق <b>22 رجب 1448هـ</b> (مقدم).</p>
   </div>
 
   <!-- ===== main ===== -->
@@ -760,7 +760,7 @@ function renderNext(){
     return;
   }
   var m = MONTHS[nextIdx];
-  txt.innerHTML = "دفعة <b>" + m.name + "</b> تُودع <b>" + m.weekday + " " + m.greg + "</b> الموافق <b>" + m.hijri + "</b>" +
+  txt.innerHTML = "دفعة <b>" + m.name + "</b> تُودع <b>" + m.weekday + " " + m.greg + "</b> الساعة <b>12:00 صباحًا بتوقيت الرياض</b> الموافق <b>" + m.hijri + "</b>" +
     (m.status !== "ontime" ? " (" + m.note + ")" : "") + ".";
 }
 function tickCountdown(){
