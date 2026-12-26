@@ -486,6 +486,52 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
   .def{display:block !important}
 }
 </style></noscript>
+<style>
+/* توحيد نسخة الرابط مع الواجهة: ترويسة جوال مدمجة حتى تأخذ الخلايا حقها */
+@media(max-width:980px){
+  .side-start{padding:8px 10px;gap:7px}
+  .kpis{display:none}
+  h1{font-size:1.02rem}
+  .side-start{display:grid;grid-template-columns:1.7fr .85fr auto;grid-template-areas:"brand brand theme" "search select cols";align-items:center;column-gap:6px;row-gap:7px}
+  .brand-row{grid-area:brand;min-width:0}
+  .controls{display:contents}
+  .search{grid-area:search;min-width:0}
+  .search input{min-height:38px;font-size:.86rem;padding:6px 34px 6px 8px}
+  select{grid-area:select;min-width:0;width:100%;min-height:38px;font-size:.86rem;padding:4px 6px}
+  .theme-switch{grid-area:theme;padding:3px}
+  .theme-btn{min-height:30px;padding:5px 8px;font-size:0;gap:0}
+  .theme-btn svg{width:17px;height:17px}
+  #colsBtn{grid-area:cols;justify-self:end;width:46px;min-height:38px;padding:6px 9px;font-size:0}
+  #colsBtn svg{width:18px;height:18px}
+  .cols-panel{flex-basis:100%}
+  .controls:has(.cols-panel.open){flex-wrap:wrap}
+  .next-strip{padding:7px 12px}
+  /* الجدول: أعمدة متوازنة، الهجري والمتبقي أوسع، بلا تداخل */
+  thead th:nth-child(1),tbody td:nth-child(1){flex-grow:1.56}
+  thead th:nth-child(2),tbody td:nth-child(2){flex-grow:1.68}
+  thead th:nth-child(3),tbody td:nth-child(3){flex-grow:2.17}
+  thead th:nth-child(4),tbody td:nth-child(4){flex-grow:1.24}
+  thead th:nth-child(5),tbody td:nth-child(5){flex-grow:1.62}
+  thead th:nth-child(6),tbody td:nth-child(6){flex-grow:1.73}
+  tbody td{font-size:.72rem;line-height:1.35;padding:2px 3px;overflow:visible}
+  td.month{font-size:.72rem}
+  tbody td[data-col="hijri"]{font-size:.74rem}
+  tbody td[data-col="remain"]{font-size:.74rem}
+  tbody .badge{font-size:.6rem;padding:2px 5px}
+  /* المعلومات: ست خانات بمستوى واحد ملائمة لجملها */
+  .info-panel-grid{gap:7px}
+  .info-panel-grid .icard{padding:8px 13px;font-size:.88rem;line-height:1.55;gap:11px}
+  .info-panel-grid .icard.long{font-size:.82rem;line-height:1.5;padding:7px 13px}
+  .info-panel-grid .icard .n{font-size:1.15rem}
+  /* شريط الحقوق: الاسم كاملًا بلا قصّ */
+  .rights-bar{gap:7px;padding:5px 10px}
+  .rights-bar img.logo{height:21px}
+  .rights-bar img.snap{height:26px;width:26px}
+  .rights-bar .rt b{font-size:.7rem}
+  .rights-bar .rt span{font-size:.68rem}
+  .rights-bar .rc{font-size:.72rem}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -509,7 +555,7 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
     <div class="controls" role="region" aria-label="أدوات التحكم في اللوحة">
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f1e8" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="ابحث بشهر أو تاريخ هجري…" aria-label="بحث في المواعيد">
+        <input id="search" type="search" placeholder="ابحث بشهر أو هجري…" aria-label="بحث في المواعيد">
       </div>
       <select id="statusFilter" aria-label="تصفية بحسب حالة الموعد">
         <option value="all">كل المواعيد</option>
