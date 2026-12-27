@@ -204,13 +204,16 @@ td .hij{color:#c9b48a}
 
 /* info */
 .side-end h2{font-family:Cairo,sans-serif;font-weight:900;font-size:1.3rem;flex:none}
-.info{flex:1;min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:8px;overflow:hidden;padding-inline-end:2px}
+.info{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:8px;overflow:hidden;padding-inline-end:2px}
 .icard{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px 14px;
   line-height:1.6;color:#d7deea;font-size:.9rem;display:flex;gap:12px;align-items:center;min-height:0;overflow:hidden}
 .icard .n{font-family:Cairo,sans-serif;font-weight:900;font-size:1.35rem;color:var(--c);line-height:1.2;flex:none}
 .icard.long{font-size:.78rem;line-height:1.42;padding:7px 12px}
 .side-foot{flex:none;border-top:1px solid var(--line);padding-top:11px;color:var(--faint);font-size:.84rem;line-height:1.8}
-.info-panel-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:7px;overflow:hidden;padding:2px}
+.info-panel-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:7px;overflow:hidden;padding:2px}
+.extra-panel-grid{grid-template-rows:repeat(2,minmax(0,1fr))}
+.extra-panel-grid .icard{font-size:1rem;line-height:1.75;padding:16px}
+.extra-panel-grid .icard.long{font-size:.95rem;line-height:1.7}
 
 /* ---------- light theme: bright white + blue ---------- */
 html[data-theme="light"]{
@@ -332,7 +335,7 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
   .cd-cell b{font-size:1rem}
   .cd-cell span{font-size:.62rem}
   .tabs{grid-area:tabs;border-radius:18px;padding:5px}
-  .tab{min-height:48px;font-size:.95rem}
+  .tab{min-height:48px;font-size:.8rem;padding:6px 2px;line-height:1.25}
   .panel-head{display:none}
   .cards{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:7px}
   .mcard{padding:7px 9px 11px;border-radius:14px}
@@ -458,10 +461,12 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
 .app:has(#tab-amounts:checked) #panel-amounts{display:flex !important}
 .app:has(#tab-table:checked) #panel-table{display:flex !important}
 .app:has(#tab-info:checked) #panel-info{display:flex !important}
+.app:has(#tab-extra:checked) #panel-extra{display:flex !important}
 .app:has(#tab-months:checked) label[for="tab-months"],
 .app:has(#tab-amounts:checked) label[for="tab-amounts"],
 .app:has(#tab-table:checked) label[for="tab-table"],
-.app:has(#tab-info:checked) label[for="tab-info"]{
+.app:has(#tab-info:checked) label[for="tab-info"],
+.app:has(#tab-extra:checked) label[for="tab-extra"]{
   background:linear-gradient(90deg,#dbeafe,#e0f2fe);color:#1d4ed8;
   box-shadow:inset 0 0 0 1px #93c5fd}
 @media(min-width:981px){
@@ -596,8 +601,8 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
     <div class="countdown" id="countdown" role="timer" aria-label="العد التنازلي لموعد الإيداع الساعة 12:00 صباحًا بتوقيت الرياض">
       <div class="cd-cell"><b id="cdD">3</b><span>يوم</span></div>
       <div class="cd-cell"><b id="cdH">11</b><span>ساعة</span></div>
-      <div class="cd-cell"><b id="cdM">56</b><span>دقيقة</span></div>
-      <div class="cd-cell sec"><b id="cdS">00</b><span>ثانية</span></div>
+      <div class="cd-cell"><b id="cdM">39</b><span>دقيقة</span></div>
+      <div class="cd-cell sec"><b id="cdS">54</b><span>ثانية</span></div>
     </div>
     <p id="nextText">دفعة <b>يناير</b> تُودع <b>الخميس 31 ديسمبر 2026</b> الموافق <b>22 رجب 1448هـ</b> (مقدم) الساعة <b>12:00 صباحًا بتوقيت الرياض</b>.</p>
   </div>
@@ -650,8 +655,14 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
 
       <section class="panel" id="panel-info" aria-labelledby="h-info-m">
         <div class="panel-head"><h2 id="h-info-m">معلومات عامة</h2></div>
-        <div class="info-panel-grid" id="infoGridMobile"><div class="icard" style="--c:#f5b544"><span class="n">1</span><span>إذا زاد عدد الأفراد أكثر من 10 أفراد يكون الحد الأعلى للمعاش هو 6,674 ريالًا.</span></div><div class="icard long" style="--c:#a78bfa"><span class="n">2</span><span>يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي، وإذا وافق الجمعة أو السبت قُدّم إلى الخميس (مقدم).</span></div><div class="icard long" style="--c:#fb7185"><span class="n">3</span><span>الدعم الإضافي 500 ريال: إذا صُرف ضمن راتب حكومي أو معاش تقاعدي فلا يُصرف مرة أخرى من الضمان الاجتماعي.</span></div><div class="icard long" style="--c:#f5911e"><span class="n">4</span><span>إذا صُرف جزء من الدعم الإضافي في بعض حالات المعاشات التقاعدية الموروثة، يُستكمل الفرق من خلال الضمان حتى يصل إجمالي ما يحصل عليه 500 ريال شهرياً وفق الآلية المعتمدة.</span></div><div class="icard long" style="--c:#e879f9"><span class="n">5</span><span>يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي، ويتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#4ade80"><span class="n">6</span><span>يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي، والمبالغ في الجدول لا تشمل أصحاب الدخل.</span></div></div>
+        <div class="info-panel-grid" id="infoGridMobile"><div class="icard" style="--c:#f5b544"><span class="n">1</span><span>يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#a78bfa"><span class="n">2</span><span>يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#fb7185"><span class="n">3</span><span>يتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#f5911e"><span class="n">4</span><span>يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي.</span></div><div class="icard" style="--c:#e879f9"><span class="n">5</span><span>المبالغ في الجدول لا تشمل أصحاب الدخل.</span></div></div>
         <p class="def">التواريخ الهجرية بتقويم أم القرى، وإعلان الجهة المختصة هو المرجع النهائي عند أي تغيير.</p>
+      </section>
+
+      <section class="panel" id="panel-extra" aria-labelledby="h-extra">
+        <div class="panel-head"><h2 id="h-extra">الدعم الإضافي</h2><span class="hint">500 ريال شهريًا</span></div>
+        <div class="info-panel-grid extra-panel-grid" id="extraGrid"><div class="icard long" style="--c:#4ade80"><span class="n">1</span><span>إذا صرف مبلغ 500 ريال ضمن راتب حكومي أو معاش تقاعدي، فلا يصرف مرة أخرى من الضمان الاجتماعي.</span></div><div class="icard long" style="--c:#2dd4bf"><span class="n">2</span><span>إذا صرف جزء من المبلغ في بعض حالات المعاشات التقاعدية الموروثة، فيستكمل له الفرق من خلال الضمان حتى يصل إجمالي ما يحصل عليه 500 ريال شهرياً وفق الآلية المعتمدة.</span></div></div>
+        <p class="def">الدعم الإضافي 500 ريال شهريًا داخل في إجماليات جدول مبالغ الاستحقاق.</p>
       </section>
     </div>
   </main>
@@ -668,22 +679,25 @@ html[data-theme="light"] .icard .n{color:color-mix(in srgb,var(--c) 62%,#12263f)
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="panel-amounts">المبالغ</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="panel-table">الجدول</button>
     <button type="button" class="tab tab-info" role="tab" aria-selected="false" data-tab="panel-info">معلومات</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="panel-extra">الدعم الإضافي</button>
   </nav>
   <input class="tab-radio" type="radio" name="css-tab" id="tab-months" checked>
   <input class="tab-radio" type="radio" name="css-tab" id="tab-amounts">
   <input class="tab-radio" type="radio" name="css-tab" id="tab-table">
   <input class="tab-radio" type="radio" name="css-tab" id="tab-info">
+  <input class="tab-radio" type="radio" name="css-tab" id="tab-extra">
   <nav class="tabs tabs-css" aria-label="أقسام اللوحة">
     <label class="tab" for="tab-months">المواعيد</label>
     <label class="tab" for="tab-amounts">المبالغ</label>
     <label class="tab" for="tab-table">الجدول</label>
     <label class="tab tab-info" for="tab-info">معلومات</label>
+    <label class="tab" for="tab-extra">الدعم الإضافي</label>
   </nav>
 
   <!-- ===== end sidebar (desktop) ===== -->
   <aside class="side-end">
     <h2>معلومات عامة</h2>
-    <div class="info" id="infoGrid"><div class="icard" style="--c:#f5b544"><span class="n">1</span><span>إذا زاد عدد الأفراد أكثر من 10 أفراد يكون الحد الأعلى للمعاش هو 6,674 ريالًا.</span></div><div class="icard long" style="--c:#a78bfa"><span class="n">2</span><span>يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي، وإذا وافق الجمعة أو السبت قُدّم إلى الخميس (مقدم).</span></div><div class="icard long" style="--c:#fb7185"><span class="n">3</span><span>الدعم الإضافي 500 ريال: إذا صُرف ضمن راتب حكومي أو معاش تقاعدي فلا يُصرف مرة أخرى من الضمان الاجتماعي.</span></div><div class="icard long" style="--c:#f5911e"><span class="n">4</span><span>إذا صُرف جزء من الدعم الإضافي في بعض حالات المعاشات التقاعدية الموروثة، يُستكمل الفرق من خلال الضمان حتى يصل إجمالي ما يحصل عليه 500 ريال شهرياً وفق الآلية المعتمدة.</span></div><div class="icard long" style="--c:#e879f9"><span class="n">5</span><span>يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي، ويتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#4ade80"><span class="n">6</span><span>يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي، والمبالغ في الجدول لا تشمل أصحاب الدخل.</span></div></div>
+    <div class="info" id="infoGrid"><div class="icard" style="--c:#f5b544"><span class="n">1</span><span>يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#a78bfa"><span class="n">2</span><span>يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#fb7185"><span class="n">3</span><span>يتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.</span></div><div class="icard" style="--c:#f5911e"><span class="n">4</span><span>يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي.</span></div><div class="icard" style="--c:#e879f9"><span class="n">5</span><span>المبالغ في الجدول لا تشمل أصحاب الدخل.</span></div></div>
     <div class="side-foot">التواريخ الهجرية محسوبة بتقويم أم القرى. قد يتغيّر موعد شهر بعينه بإعلان رسمي أو إجازة رسمية، فيبقى إعلان الجهة المختصة هو المرجع النهائي.</div>
   </aside>
 </div>
@@ -718,12 +732,15 @@ var AMOUNTS = [
   {n:10, base:5000, food:840, elec:334, extra:500, total:6674}
 ];
 var INFO = [
-  "إذا زاد عدد الأفراد أكثر من 10 أفراد يكون الحد الأعلى للمعاش هو 6,674 ريالًا.",
-  "يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي، وإذا وافق الجمعة أو السبت قُدّم إلى الخميس (مقدم).",
-  "الدعم الإضافي 500 ريال: إذا صُرف ضمن راتب حكومي أو معاش تقاعدي فلا يُصرف مرة أخرى من الضمان الاجتماعي.",
-  "إذا صُرف جزء من الدعم الإضافي في بعض حالات المعاشات التقاعدية الموروثة، يُستكمل الفرق من خلال الضمان حتى يصل إجمالي ما يحصل عليه 500 ريال شهرياً وفق الآلية المعتمدة.",
-  "يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي، ويتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.",
-  "يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي، والمبالغ في الجدول لا تشمل أصحاب الدخل."
+  "يتم إيداع معاش الضمان الاجتماعي يوم 1 من كل شهر ميلادي.",
+  "يتم فتح الشكاوى المالية يوم 6 من كل شهر ميلادي.",
+  "يتم إعلان نتائج الأهلية يوم 27 من كل شهر ميلادي.",
+  "يتم إيداع دعم الحقيبة المدرسية بداية كل فصل دراسي.",
+  "المبالغ في الجدول لا تشمل أصحاب الدخل."
+];
+var EXTRA_INFO = [
+  "إذا صرف مبلغ 500 ريال ضمن راتب حكومي أو معاش تقاعدي، فلا يصرف مرة أخرى من الضمان الاجتماعي.",
+  "إذا صرف جزء من المبلغ في بعض حالات المعاشات التقاعدية الموروثة، فيستكمل له الفرق من خلال الضمان حتى يصل إجمالي ما يحصل عليه 500 ريال شهرياً وفق الآلية المعتمدة."
 ];
 var MAX_TOTAL = 6674;
 var COLORS = ["#f5b544","#38bdf8","#a78bfa","#34d399","#fb7185","#2dd4bf","#f5911e","#60a5fa","#e879f9","#facc15","#4ade80","#f472b6"];
@@ -966,10 +983,10 @@ document.querySelectorAll("[data-reset]").forEach(function(b){
 });
 
 /* معلومات عامة: عمود سطح المكتب وتبويب الجوال */
-function renderInfo(el){
+function renderInfo(el, items){
   if (!el) return;
   el.innerHTML = "";
-  INFO.forEach(function(text, i){
+  items.forEach(function(text, i){
     var d = document.createElement("div");
     d.className = "icard" + (text.length > 90 ? " long" : "");
     d.style.setProperty("--c", COLORS[i * 2 % COLORS.length]);
@@ -977,8 +994,9 @@ function renderInfo(el){
     el.appendChild(d);
   });
 }
-renderInfo(document.getElementById("infoGrid"));
-renderInfo(document.getElementById("infoGridMobile"));
+renderInfo(document.getElementById("infoGrid"), INFO);
+renderInfo(document.getElementById("infoGridMobile"), INFO);
+renderInfo(document.getElementById("extraGrid"), EXTRA_INFO);
 </script>
 </body>
 </html>
